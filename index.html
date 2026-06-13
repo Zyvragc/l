@@ -1,0 +1,3142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Josefin+Sans:wght@300;400&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+
+<style>
+/* =========================
+   PAGE 1: HOME CSS
+   ========================= */
+*,
+*::before,
+*::after{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --deep-bg:#0a0804;
+  --nav-text:#e8dcc8;
+  --cream:#f0e8d8;
+}
+
+html,
+body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:var(--deep-bg);
+}
+
+.hero{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+}
+
+.hero video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  z-index:1;
+}
+
+.vignette-top{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:25%;
+  background:linear-gradient(
+    to bottom,
+    rgba(5,3,1,.85) 0%,
+    transparent 100%
+  );
+  z-index:3;
+}
+
+
+.grain{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  opacity:.04;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+
+nav{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 36px;
+  height:120px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  text-decoration:none;
+  flex-shrink:0;
+}
+
+.logo-img{
+  height:120px;
+  width:auto;
+  display:block;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  list-style:none;
+  position:static;
+  top:auto;
+  transform:none;
+}
+
+.nav-links a{
+  font-family:'Playfair display': serif;
+  font-weight:400;
+  font-size:14px;
+  letter-spacing:.08em;
+  text-transform:capitalize;
+  color: #f8f4ee;
+  text-decoration:none;
+}
+
+.nav-links a:hover{
+  color: #f8f4ee;
+}
+
+.btn-reservations{
+  font-family:'Josefin', Sans-Serif;
+  font-weight:400;
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:capitalize;
+  color:var(--deep-bg);
+  background:var(--cream);
+  border:1px solid var(--cream);
+  padding:10px 16px;
+  border-radius:50px;
+  text-decoration:none;
+  white-space:nowrap;
+  flex-shrink:0;
+  transform:none;
+}
+
+.hero-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:10;
+  text-align:center;
+}
+
+.hero-text h1{
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(42px,5.5vw,68px);
+  color: #f8f4ee;
+  letter-spacing:.04em;
+  text-shadow:0 2px 40px rgba(0,0,0,.5);
+  white-space:nowrap;
+}
+
+/* =========================
+   PAGE 2: MENU CSS
+   ========================= */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: url("green-background.jpg") no-repeat center center / cover;
+    color: white;
+    font-family: 'Josefin', sans-Serif;
+  }
+
+  /* HERO */
+  .hero-intro {
+    background: transparent;
+    text-align: center;
+    padding: 160px 40px 68px;
+    display: block;
+  }
+
+  .hero-intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    max-width: 700px;
+    margin: 0 auto 22px;
+    text-align: center;
+    display: block;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .hero-intro h1 span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero-intro p {
+    font-family: 'Josefin', sans-Serif;
+    font-size: 13px;
+    font-weight: 300;
+    opacity: 0.85;
+    max-width: 720px;
+    margin: 0 auto 32px;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .btn-pill {
+    font-family: 'Josefin', sans-Serif;
+    font-weight: 300;
+    padding: 8px 20px;
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: none;
+    cursor: default;
+  }
+
+  /* INFINITE IMAGE GALLERY */
+  .photo-strip {
+    width: 100%;
+    height: 570px;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    margin-top: 95px;
+  }
+
+  .photo-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    height: 100%;
+    animation: infiniteScroll 55s linear infinite;
+  }
+
+  .photo-track img {
+    width: 700px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+    display: block;
+    background: #000;
+  }
+
+  @keyframes infiniteScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* MENU IMAGE */
+  .menu-effect-section {
+  width: 100%;
+  margin-top: 70px;
+  padding: 0 28px;
+}
+
+.menu-image-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.menu-effect-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.menu-image-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 45%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.menu-effect-text {
+  position: absolute;
+  left: 50%;
+  top: 83%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.menu-effect-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: 0.01em;
+  color: white;
+}
+
+.menu-effect-text p {
+  font-family: 'Josefin', sans-Serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.menu-effect-text span {
+  display: block;
+  width: 42px;
+  height: 1px;
+  background: white;
+  margin: 0 auto;
+}
+
+  .menu-effect-text p {
+    font-family: 'Josefin', sans-Serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    margin-bottom: 8px;
+  }
+
+  .menu-effect-text span {
+    display: block;
+    width: 42px;
+    height: 1px;
+    background: white;
+    margin: 0 auto;
+  }
+.special-cards-section {
+  width: 100%;
+  padding: 28px 28px 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  background: transparent;
+}
+
+.special-card {
+  position: relative;
+  width: 100%;
+  height: 850px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.special-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.brand-logos-section {
+  width: 100%;
+  margin-top: 0;
+  background: #d8cfb8;
+  overflow: hidden;
+  padding: 48px 0;
+}
+
+.brand-logos-track {
+  display: flex;
+  align-items: center;
+  gap: 90px;
+  width: max-content;
+  animation: brandLogoScroll 40s linear infinite;
+}
+
+.brand-logos-track img {
+  width: 150px;
+  height: 70px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  filter: grayscale(100%);
+  opacity: 0.9;
+}
+
+@keyframes brandLogoScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* vignette غير فالتحت ديال كل صورة */
+.special-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 48%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.special-card-content {
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  z-index: 5;
+  width: 100%;
+  pointer-events: none;
+}
+
+.special-card-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 18px;
+  letter-spacing: 0.01em;
+  color: white;
+}
+
+.special-card-content p {
+  font-family: 'Josefin', sans-Serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: white;
+}
+
+.special-card-content a {
+  font-family: 'Josefin', sans-Serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  pointer-events: auto;
+}
+
+/* =========================
+   MERGE EFFECT
+   Home stays fixed.
+   Menu page comes from bottom on scroll.
+   ========================= */
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #0a0804;
+}
+
+body {
+  margin: 0;
+}
+
+/* First page fixed in place */
+.home-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Second page starts after one viewport,
+   so it slides up from the bottom while scrolling */
+.menu-page {
+  position: relative;
+  z-index: 2;
+  margin-top: 100vh;
+  min-height: 100vh;
+  background: url("green-background.jpg") no-repeat center top / cover;
+  overflow: hidden;
+}
+
+/* Keep the home hero exactly full screen */
+.home-page .hero {
+  width: 100%;
+  height: 100vh;
+}
+
+/* =========================
+   GLOBAL FIXED NAVBAR
+   Stays visible above both pages.
+   ========================= */
+body > .vignette-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+body > nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.home-page {
+  pointer-events: none;
+}
+
+.home-page .hero video,
+.home-page .overlay,
+.home-page .grain,
+.home-page .hero-text {
+  pointer-events: none;
+}
+
+
+/* =========================
+   FINAL FOOTER
+   ========================= */
+.final-footer {
+  width: 100%;
+  background-color: #e6ddc5;
+  background-image: url("background-finally.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #1b1b16;
+  border-top: 1px solid rgba(18, 62, 33, 0.45);
+  padding: 58px 32px 28px;
+  font-family: 'Josefin', sans-Serif;
+}
+
+.final-footer-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.25fr 0.55fr 0.55fr 0.55fr;
+  column-gap: 85px;
+  align-items: start;
+}
+
+.final-footer-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  max-width: 430px;
+  margin-bottom: 48px;
+}
+
+.newsletter-label {
+  display: block;
+  font-family: 'Josefin', sans-Serif;
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+.newsletter-form {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(27, 27, 22, 0.55);
+}
+
+.newsletter-form input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 0 11px;
+  font-family: 'Josefin', sans-Serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: #1b1b16;
+}
+
+.newsletter-form input::placeholder {
+  color: #1b1b16;
+  opacity: 1;
+}
+
+.newsletter-form button {
+  border: none;
+  background: transparent;
+  color: #1b1b16;
+  font-size: 26px;
+  line-height: 1;
+  padding: 0 0 10px 18px;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+}
+
+.final-footer-column h4 {
+  font-family: 'Josefin', sans-Serif;
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 17px;
+  letter-spacing: 0.04em;
+}
+
+.final-footer-column a,
+.final-footer-column span {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1b1b16;
+  text-decoration: none;
+  margin-bottom: 11px;
+  line-height: 1.15;
+}
+
+.final-footer-spacer {
+  height: 26px;
+}
+
+.final-footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 20px;
+  margin-top: 82px;
+  font-family: 'Josefin', sans-Serif;
+  font-size: 11px;
+  color: rgba(27, 27, 22, 0.75);
+}
+
+.final-footer-credit a {
+  color: rgba(27, 27, 22, 0.75);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.final-footer-legal {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  white-space: nowrap;
+}
+
+.final-footer-legal a,
+.final-footer-legal span {
+  color: rgba(27, 27, 22, 0.75);
+  text-decoration: none;
+  font-family: 'Josefin', sans-Serif;
+  font-size: 11px;
+}
+
+
+/* =========================
+   FINAL FOOTER REVEAL - CORRECT
+   Footer is hidden at first.
+   At the end, it appears under the menu page, not over the home page.
+   ========================= */
+:root {
+  --final-footer-height: 430px;
+}
+
+.home-page {
+  z-index: 0;
+}
+
+.menu-page {
+  position: relative;
+  z-index: 2;
+  margin-bottom: var(--final-footer-height);
+}
+
+.final-footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  visibility: hidden;
+}
+
+body.footer-reveal-active .final-footer {
+  visibility: visible;
+}
+
+body > .vignette-top,
+body > nav {
+  z-index: 9999;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE - FINAL CLEAN VERSION
+   Desktop is untouched. Applies only on phones.
+   ========================= */
+@media (max-width: 768px) {
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: url("green-background.jpg") no-repeat center top / cover;
+  }
+
+  body > .vignette-top {
+    height: 300px !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 3, 1, 0.72) 0%,
+      rgba(5, 3, 1, 0.48) 30%,
+      rgba(5, 3, 1, 0.23) 62%,
+      rgba(5, 3, 1, 0.07) 85%,
+      rgba(5, 3, 1, 0) 100%
+    ) !important;
+  }
+
+  body.footer-reveal-active > .vignette-top {
+    height: 340px !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(5, 3, 1, 0.48) 0%,
+      rgba(5, 3, 1, 0.30) 36%,
+      rgba(5, 3, 1, 0.12) 70%,
+      rgba(5, 3, 1, 0.035) 90%,
+      rgba(5, 3, 1, 0) 100%
+    ) !important;
+  }
+
+  body > nav {
+    height: 112px !important;
+    padding: 0 20px !important;
+    align-items: flex-start !important;
+  }
+
+  .logo-img {
+    height: 105px !important;
+    margin-top: 3px !important;
+  }
+
+  .nav-links {
+    display: none !important;
+  }
+
+  body > nav::after {
+    content: "";
+    position: fixed;
+    top: 39px;
+    right: 25px;
+    width: 22px;
+    height: 15px;
+    border-top: 2px solid #f8f4ee;
+    border-bottom: 2px solid #f8f4ee;
+    z-index: 10000;
+  }
+
+  body > nav .btn-reservations {
+    display: none !important;
+  }
+
+  .home-page::after {
+    content: "Réservations";
+    position: fixed;
+    left: 50%;
+    bottom: 50px;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 28px;
+    border-radius: 999px;
+    font-family: 'Josefin', sans-Serif;
+    font-size: 18px;
+    color: #0a3d24;
+    background: #f5efe4;
+    border: 1px solid #f5efe4;
+    white-space: nowrap;
+  }
+
+  .hero {
+    height: 100vh !important;
+  }
+
+  .hero video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  .overlay {
+    background: rgba(0, 0, 0, 0.32) !important;
+  }
+
+  .hero-text {
+    top: 50% !important;
+    left: 50% !important;
+    width: 100% !important;
+    padding: 0 24px !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .hero-text h1 {
+    white-space: normal !important;
+    font-size: 56px !important;
+    line-height: 1.18 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  .menu-page {
+    margin-top: 100vh !important;
+    background: url("green-background.jpg") no-repeat center top / cover !important;
+    overflow: hidden !important;
+  }
+
+  .hero-intro {
+    padding: 150px 24px 78px !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+  }
+
+  .hero-intro h1 {
+    font-size: 39px !important;
+    line-height: 1.32 !important;
+    max-width: 100% !important;
+    margin: 0 auto 95px !important;
+    color: rgba(248, 244, 238, 0.75) !important;
+  }
+
+  .hero-intro h1 span {
+    display: inline !important;
+    white-space: normal !important;
+  }
+
+  .hero-intro p {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 20px !important;
+    line-height: 1.65 !important;
+    max-width: 92% !important;
+    margin: 0 auto 90px !important;
+    color: rgba(248, 244, 238, 0.72) !important;
+  }
+
+  .hero-buttons {
+    gap: 24px !important;
+  }
+
+  .btn-pill {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 20px !important;
+    padding: 16px 22px !important;
+    border-radius: 999px !important;
+    min-width: 145px !important;
+    text-align: center !important;
+  }
+
+  .photo-strip {
+    display: none !important;
+  }
+
+  .menu-effect-section {
+    margin-top: 0 !important;
+    padding: 0 22px !important;
+  }
+
+  .menu-image-wrapper {
+    width: 100% !important;
+    height: 690px !important;
+    overflow: hidden !important;
+  }
+
+  .menu-effect-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+
+  .menu-image-wrapper::after {
+    height: 55% !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.92) 100%
+    ) !important;
+  }
+
+  .menu-effect-text {
+    top: auto !important;
+    bottom: 82px !important;
+  }
+
+  .menu-effect-text h2 {
+    font-size: 52px !important;
+    margin-bottom: 26px !important;
+  }
+
+  .menu-effect-text p {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 25px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .menu-effect-text span {
+    width: 120px !important;
+    height: 2px !important;
+  }
+
+  .special-cards-section {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 46px !important;
+    padding: 42px 22px 42px !important;
+  }
+
+  .special-card {
+    width: 100% !important;
+    height: 760px !important;
+  }
+
+  .special-card img {
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  .special-card::after {
+    height: 55% !important;
+  }
+
+  .special-card-content {
+    bottom: 78px !important;
+    padding: 0 12px !important;
+  }
+
+  .special-card-content h2 {
+    font-size: 49px !important;
+    line-height: 1.05 !important;
+    margin-bottom: 26px !important;
+  }
+
+  .special-card-content p {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 34px !important;
+  }
+
+  .special-card-content a {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 27px !important;
+    text-underline-offset: 8px !important;
+  }
+
+  .brand-logos-section {
+    padding: 36px 0 !important;
+  }
+
+  .brand-logos-track {
+    gap: 58px !important;
+    animation-duration: 45s !important;
+  }
+
+  .brand-logos-track img {
+    width: 155px !important;
+    height: 66px !important;
+  }
+
+  /* ===== EXACT MOBILE FINAL FOOTER ===== */
+  .final-footer {
+    width: 100% !important;
+    min-height: 100vh !important;
+    padding: 190px 24px 34px !important;
+    background-color: #e6ddc5 !important;
+    background-image: url("background-finally.jpg") !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    color: #1b1b16 !important;
+  }
+
+  .final-footer-inner {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    column-gap: 34px !important;
+    row-gap: 48px !important;
+    align-items: start !important;
+  }
+
+  .final-footer-main {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    margin: 0 0 46px 0 !important;
+  }
+
+  .final-footer-title {
+    display: none !important;
+  }
+
+  .newsletter-label {
+    display: block !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.08em !important;
+    margin: 0 0 20px 0 !important;
+    color: #1b1b16 !important;
+    opacity: 1 !important;
+  }
+
+  .newsletter-form {
+    width: 100% !important;
+    max-width: none !important;
+    display: flex !important;
+    align-items: center !important;
+    border-bottom: 1px solid rgba(27, 27, 22, 0.75) !important;
+  }
+
+  .newsletter-form input {
+    flex: 1 !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 0 0 14px 0 !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 20px !important;
+    font-weight: 300 !important;
+    line-height: 1.1 !important;
+    color: #1b1b16 !important;
+  }
+
+  .newsletter-form input::placeholder {
+    color: #1b1b16 !important;
+    opacity: 1 !important;
+  }
+
+  .newsletter-form button {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 0 13px 14px !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 28px !important;
+    line-height: 1 !important;
+    color: #1b1b16 !important;
+  }
+
+  .final-footer-column h4 {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.08em !important;
+    margin: 0 0 23px 0 !important;
+    color: #1b1b16 !important;
+  }
+
+  .final-footer-column a,
+  .final-footer-column span {
+    display: block !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 21px !important;
+    font-weight: 400 !important;
+    line-height: 1.27 !important;
+    margin: 0 0 16px 0 !important;
+    color: #1b1b16 !important;
+    text-decoration: none !important;
+  }
+
+  .final-footer-spacer {
+    height: 40px !important;
+  }
+
+  .final-footer-bottom {
+    display: block !important;
+    margin-top: 66px !important;
+    color: rgba(27, 27, 22, 0.72) !important;
+  }
+
+  .final-footer-credit {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 14.5px !important;
+    font-weight: 300 !important;
+    line-height: 1.52 !important;
+    margin: 0 0 18px 0 !important;
+    color: rgba(27, 27, 22, 0.72) !important;
+  }
+
+  .final-footer-credit a {
+    color: rgba(27, 27, 22, 0.72) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+  }
+
+  .final-footer-legal {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px 20px !important;
+    white-space: normal !important;
+  }
+
+  .final-footer-legal a,
+  .final-footer-legal span {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 14.5px !important;
+    font-weight: 300 !important;
+    line-height: 1.42 !important;
+    color: rgba(27, 27, 22, 0.72) !important;
+    text-decoration: none !important;
+  }
+}
+
+
+/* =========================================================
+   PHONE FOOTER FINAL OVERRIDE — VERY SMALL + WELL PLACED
+   This overrides all previous footer responsive rules.
+   Desktop remains untouched.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  body .final-footer {
+    width: 100% !important;
+    min-height: 100vh !important;
+    padding: 165px 26px 32px !important;
+    background-image: url("background-finally.jpg") !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    color: #1b1b16 !important;
+  }
+
+  body .final-footer .final-footer-inner {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    column-gap: 36px !important;
+    row-gap: 34px !important;
+    align-items: start !important;
+  }
+
+  body .final-footer .final-footer-main {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    margin: 0 0 42px 0 !important;
+  }
+
+  body .final-footer .final-footer-title {
+    display: none !important;
+  }
+
+  body .final-footer .newsletter-label {
+    display: block !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.10em !important;
+    margin: 0 0 16px 0 !important;
+    color: #1b1b16 !important;
+    opacity: 1 !important;
+  }
+
+  body .final-footer .newsletter-form {
+    width: 100% !important;
+    max-width: none !important;
+    display: flex !important;
+    align-items: center !important;
+    border-bottom: 1px solid rgba(27, 27, 22, 0.72) !important;
+  }
+
+  body .final-footer .newsletter-form input {
+    flex: 1 !important;
+    width: 100% !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 0 0 12px 0 !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 17px !important;
+    font-weight: 300 !important;
+    line-height: 1.1 !important;
+    color: #1b1b16 !important;
+  }
+
+  body .final-footer .newsletter-form input::placeholder {
+    color: #1b1b16 !important;
+    opacity: 1 !important;
+  }
+
+  body .final-footer .newsletter-form button {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 0 0 11px 12px !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #1b1b16 !important;
+  }
+
+  body .final-footer .final-footer-column {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  body .final-footer .final-footer-column h4 {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.11em !important;
+    margin: 0 0 18px 0 !important;
+    color: #1b1b16 !important;
+  }
+
+  body .final-footer .final-footer-column a,
+  body .final-footer .final-footer-column span {
+    display: block !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 17px !important;
+    font-weight: 400 !important;
+    line-height: 1.26 !important;
+    margin: 0 0 12px 0 !important;
+    color: #1b1b16 !important;
+    text-decoration: none !important;
+  }
+
+  body .final-footer .final-footer-spacer {
+    height: 30px !important;
+  }
+
+  body .final-footer .final-footer-bottom {
+    display: block !important;
+    margin: 52px 0 0 0 !important;
+    color: rgba(27, 27, 22, 0.72) !important;
+  }
+
+  body .final-footer .final-footer-credit {
+    display: block !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 11.5px !important;
+    font-weight: 300 !important;
+    line-height: 1.55 !important;
+    margin: 0 0 14px 0 !important;
+    color: rgba(27, 27, 22, 0.72) !important;
+    max-width: 100% !important;
+  }
+
+  body .final-footer .final-footer-credit a {
+    color: rgba(27, 27, 22, 0.72) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+  }
+
+  body .final-footer .final-footer-legal {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px 16px !important;
+    white-space: normal !important;
+  }
+
+  body .final-footer .final-footer-legal a,
+  body .final-footer .final-footer-legal span {
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 11.5px !important;
+    font-weight: 300 !important;
+    line-height: 1.4 !important;
+    color: rgba(27, 27, 22, 0.72) !important;
+    text-decoration: none !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  body .final-footer {
+    padding: 150px 22px 30px !important;
+  }
+
+  body .final-footer .final-footer-inner {
+    column-gap: 32px !important;
+    row-gap: 30px !important;
+  }
+
+  body .final-footer .final-footer-main {
+    margin-bottom: 38px !important;
+  }
+
+  body .final-footer .newsletter-label {
+    font-size: 12px !important;
+    margin-bottom: 14px !important;
+  }
+
+  body .final-footer .newsletter-form input {
+    font-size: 16px !important;
+    padding-bottom: 11px !important;
+  }
+
+  body .final-footer .newsletter-form button {
+    font-size: 23px !important;
+    padding-bottom: 10px !important;
+  }
+
+  body .final-footer .final-footer-column h4 {
+    font-size: 12px !important;
+    margin-bottom: 16px !important;
+  }
+
+  body .final-footer .final-footer-column a,
+  body .final-footer .final-footer-column span {
+    font-size: 16px !important;
+    margin-bottom: 11px !important;
+  }
+
+  body .final-footer .final-footer-spacer {
+    height: 26px !important;
+  }
+
+  body .final-footer .final-footer-bottom {
+    margin-top: 46px !important;
+  }
+
+  body .final-footer .final-footer-credit,
+  body .final-footer .final-footer-legal a,
+  body .final-footer .final-footer-legal span {
+    font-size: 10.8px !important;
+  }
+}
+
+
+/* =========================================================
+   LAST MOBILE TWEAK
+   Only affects phone:
+   1) bigger copyright/legal text
+   2) Bienvenue à Londres exactly centered
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .hero-text {
+    top: 47% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  body .final-footer .final-footer-credit {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+  }
+
+  body .final-footer .final-footer-legal a,
+  body .final-footer .final-footer-legal span {
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .hero-text {
+    top: 47% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  body .final-footer .final-footer-credit,
+  body .final-footer .final-footer-legal a,
+  body .final-footer .final-footer-legal span {
+    font-size: 12.8px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL PHONE TEXT SIZE TWEAK
+   Only affects phone:
+   - bigger footer copyright/legal text
+   - smaller small labels/buttons over menu/special images
+   - does NOT touch Menus / Déjeuner d'affaires / Week-end grillades titles
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  /* Bigger copyright + legal links */
+  body .final-footer .final-footer-credit {
+    font-size: 16.5px !important;
+    line-height: 1.55 !important;
+  }
+
+  body .final-footer .final-footer-legal a,
+  body .final-footer .final-footer-legal span {
+    font-size: 16.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Smaller Découvrir under Menus image */
+  .menu-effect-text p {
+    font-size: 21px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .menu-effect-text span {
+    width: 92px !important;
+    height: 1.5px !important;
+  }
+
+  /* Smaller dates + Voir le menu / Découvrir on the two cards */
+  .special-card-content p {
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 24px !important;
+  }
+
+  .special-card-content a {
+    font-size: 22px !important;
+    text-underline-offset: 6px !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  body .final-footer .final-footer-credit,
+  body .final-footer .final-footer-legal a,
+  body .final-footer .final-footer-legal span {
+    font-size: 15.8px !important;
+  }
+
+  .menu-effect-text p {
+    font-size: 20px !important;
+  }
+
+  .menu-effect-text span {
+    width: 88px !important;
+  }
+
+  .special-card-content p {
+    font-size: 17px !important;
+    margin-bottom: 22px !important;
+  }
+
+  .special-card-content a {
+    font-size: 21px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL SMALL DOWN SHIFT ON PHONE
+   Moves Menus / Découvrir / Déjeuner d'affaires / Week-end grillades
+   and their small texts slightly downward.
+   Desktop remains unchanged.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .menu-effect-text {
+    bottom: 64px !important;
+  }
+
+  .special-card-content {
+    bottom: 58px !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .menu-effect-text {
+    bottom: 58px !important;
+  }
+
+  .special-card-content {
+    bottom: 52px !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL MOBILE INTRO TEXT 6 LINES
+   Only affects phone intro paragraph.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .hero-intro .intro-mobile-lines {
+    max-width: 100% !important;
+    text-align: center !important;
+    line-height: 1.55 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    white-space: normal !important;
+  }
+
+  .hero-intro .intro-mobile-lines span {
+    display: block !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .hero-intro .intro-mobile-lines {
+    font-size: 18.5px !important;
+    line-height: 1.58 !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL MOBILE BUTTONS SIZE TWEAK
+   Only affects Voir le menu / Commander on phones.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .hero-buttons {
+    gap: 18px !important;
+  }
+
+  .btn-pill {
+    font-size: 18px !important;
+    padding: 13px 20px !important;
+    min-width: 132px !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .hero-buttons {
+    gap: 16px !important;
+  }
+
+  .btn-pill {
+    font-size: 17px !important;
+    padding: 12px 18px !important;
+    min-width: 122px !important;
+  }
+}
+
+
+/* =========================================================
+   HAMBURGER CLICK FIX
+   Makes the actual hamburger button clickable on mobile.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  body > nav::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .hamburger-open-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    position: fixed !important;
+    top: 26px !important;
+    right: 22px !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    z-index: 30000 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+  }
+
+  .hamburger-open-btn span {
+    display: block !important;
+    width: 26px !important;
+    height: 2px !important;
+    background: #f8f4ee !important;
+    border-radius: 2px !important;
+  }
+
+  .mobile-menu-overlay {
+    z-index: 40000 !important;
+  }
+
+  .mobile-menu-overlay.is-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .mobile-menu-close {
+    z-index: 40003 !important;
+    pointer-events: auto !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .hamburger-open-btn {
+    top: 27px !important;
+    right: 20px !important;
+    width: 36px !important;
+    height: 36px !important;
+    gap: 7px !important;
+  }
+
+  .hamburger-open-btn span {
+    width: 24px !important;
+    height: 2px !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE HAMBURGER PAGE - DEFINITIVE FIX
+   ========================================================= */
+.mobile-menu-page {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  body > nav::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .hamburger-open-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    position: fixed !important;
+    top: 26px !important;
+    right: 22px !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    z-index: 90000 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+  }
+
+  .hamburger-open-btn span {
+    display: block !important;
+    width: 26px !important;
+    height: 2px !important;
+    background: #f8f4ee !important;
+    border-radius: 2px !important;
+  }
+
+  .mobile-menu-page {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 80000 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 1s ease, visibility 1s ease !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-menu-page.open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .mobile-menu-page-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: #e6ddc5 !important;
+    background-image: url("background-finally.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    z-index: 0 !important;
+  }
+
+  .mobile-menu-page-header {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 112px !important;
+    z-index: 2 !important;
+  }
+
+  .mobile-menu-page-logo {
+    position: absolute !important;
+    left: 20px !important;
+    top: 3px !important;
+    height: 105px !important;
+    width: auto !important;
+    display: block !important;
+  }
+
+  .mobile-menu-page-close {
+    position: absolute !important;
+    top: 28px !important;
+    right: 27px !important;
+    width: 40px !important;
+    height: 40px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #003c22 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 38px !important;
+    font-weight: 300 !important;
+    line-height: 1 !important;
+    z-index: 3 !important;
+    cursor: pointer !important;
+  }
+
+  .mobile-menu-page-links {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100% !important;
+    padding: 0 22px !important;
+    text-align: center !important;
+    z-index: 2 !important;
+  }
+
+  .mobile-menu-page-links a {
+    display: block !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 48px !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    color: #003c22 !important;
+    text-decoration: none !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-menu-page-reservations {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 48px !important;
+    transform: translateX(-50%) !important;
+    z-index: 2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 13px 32px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 30px !important;
+    color: #003c22 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  body.menu-page-open {
+    overflow: hidden !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .mobile-menu-page-logo {
+    height: 96px !important;
+    left: 18px !important;
+    top: 4px !important;
+  }
+
+  .mobile-menu-page-close {
+    top: 28px !important;
+    right: 24px !important;
+    font-size: 34px !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 42px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+
+/* =========================================================
+   HAMBURGER MENU FINAL POSITION FIX
+   Only affects mobile hamburger page.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .mobile-menu-page-links {
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    padding: 0 24px !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 50px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+  }
+
+  .mobile-menu-page-reservations {
+    left: 50% !important;
+    bottom: 70px !important;
+    transform: translateX(-50%) !important;
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    min-width: auto !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .mobile-menu-page-links {
+    top: 50% !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 45px !important;
+    line-height: 1.55 !important;
+  }
+
+  .mobile-menu-page-reservations {
+    bottom: 68px !important;
+    font-size: 17px !important;
+    padding: 11px 27px !important;
+  }
+}
+
+
+/* =========================================================
+   HAMBURGER MENU TRUE CENTER + 0.5S FADE + BUTTON POSITION
+   Only affects mobile hamburger page.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .mobile-menu-page {
+    transition: opacity 0.5s ease, visibility 0.5s ease !important;
+  }
+
+  .mobile-menu-page-links {
+    position: fixed !important;
+    top: 45vh !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100% !important;
+    padding: 0 22px !important;
+    text-align: center !important;
+  }
+
+  .mobile-menu-page-links a {
+    display: block !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 48px !important;
+    line-height: 1.42 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #003c22 !important;
+    text-decoration: none !important;
+  }
+
+  .mobile-menu-page-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 90001 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .mobile-menu-page-links {
+    top: 50vh !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 44px !important;
+    line-height: 1.46 !important;
+  }
+
+  .mobile-menu-page-reservations {
+    bottom: 50px !important;
+    font-size: 17px !important;
+    padding: 11px 27px !important;
+  }
+}
+
+
+/* =========================================================
+   HAMBURGER FINAL OVERRIDE
+   Same logo size/position as home navbar.
+   Same Commander button size/position as home page.
+   Links slightly higher but still centered.
+   Phone only.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .mobile-menu-page-logo {
+    left: 20px !important;
+    top: 3px !important;
+    height: 105px !important;
+    width: auto !important;
+  }
+
+  .mobile-menu-page-links {
+    position: fixed !important;
+    top: 46vh !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 100% !important;
+    padding: 0 22px !important;
+    text-align: center !important;
+  }
+
+  .mobile-menu-page-links a {
+    display: block !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 48px !important;
+    line-height: 1.42 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #003c22 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-menu-page-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 90001 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    min-width: auto !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .mobile-menu-page {
+    transition: opacity 0.5s ease, visibility 0.5s ease !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .mobile-menu-page-logo {
+    left: 18px !important;
+    top: 4px !important;
+    height: 96px !important;
+    width: auto !important;
+  }
+
+  .mobile-menu-page-links {
+    top: 46vh !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 44px !important;
+    line-height: 1.46 !important;
+  }
+
+  .mobile-menu-page-reservations {
+    bottom: 50px !important;
+    font-size: 17px !important;
+    padding: 11px 27px !important;
+  }
+}
+
+
+/* =========================================================
+   HAMBURGER RESERVATIONS BUTTON EXACT MATCH
+   Forces hamburger Commander button to match the home mobile button.
+   Phone only.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .mobile-menu-page .mobile-menu-page-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 90001 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .mobile-menu-page .mobile-menu-page-reservations {
+    bottom: 50px !important;
+    padding: 11px 28px !important;
+    font-size: 18px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL FORCE: HAMBURGER LOGO EXACTLY LIKE HOME LOGO
+   Phone only. This must stay at the very end of CSS.
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .mobile-menu-page .mobile-menu-page-logo {
+    position: absolute !important;
+    left: 20px !important;
+    top: 3px !important;
+    height: 105px !important;
+    width: auto !important;
+    max-width: none !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .mobile-menu-page .mobile-menu-page-logo {
+    position: absolute !important;
+    left: 20px !important;
+    top: 3px !important;
+    height: 105px !important;
+    width: auto !important;
+    max-width: none !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: contain !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL UNIVERSAL RESPONSIVE SAFETY LAYER
+   Added at the very end.
+   It improves responsiveness without changing HTML structure.
+   ========================================================= */
+
+/* Large desktops */
+@media screen and (min-width: 1440px) {
+  .hero-intro h1 {
+    font-size: clamp(50px, 3.3vw, 64px);
+  }
+
+  .hero-intro p {
+    font-size: 14px;
+  }
+
+  .photo-strip {
+    height: clamp(520px, 40vw, 620px);
+  }
+
+  .photo-track img {
+    width: clamp(620px, 45vw, 760px);
+  }
+
+  .special-card {
+    height: clamp(760px, 56vw, 920px);
+  }
+}
+
+/* Laptops and medium desktops */
+@media screen and (min-width: 769px) and (max-width: 1200px) {
+  body > nav {
+    padding: 0 24px;
+    height: 105px;
+  }
+
+  .logo-img {
+    height: 105px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-reservations {
+    font-size: 12px;
+    padding: 9px 14px;
+  }
+
+  .hero-text h1 {
+    font-size: clamp(42px, 5vw, 58px);
+  }
+
+  .hero-intro {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .photo-strip {
+    height: 460px;
+  }
+
+  .photo-track img {
+    width: 560px;
+  }
+
+  .special-card {
+    height: 680px;
+  }
+
+  .final-footer-inner {
+    column-gap: 46px;
+  }
+}
+
+/* Tablets */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .nav-links {
+    gap: 11px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .hero-intro h1 {
+    font-size: 44px;
+  }
+
+  .hero-intro p {
+    max-width: 680px;
+  }
+
+  .photo-strip {
+    height: 410px;
+  }
+
+  .photo-track img {
+    width: 500px;
+  }
+
+  .menu-effect-section {
+    padding: 0 22px;
+  }
+
+  .special-cards-section {
+    padding: 24px 22px 30px;
+    gap: 22px;
+  }
+
+  .special-card {
+    height: 620px;
+  }
+
+  .special-card-content h2 {
+    font-size: 44px;
+  }
+
+  .final-footer {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .final-footer-inner {
+    grid-template-columns: 1fr 0.7fr 0.7fr 0.7fr;
+    column-gap: 32px;
+  }
+}
+
+/* Phones safety */
+@media screen and (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden !important;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  .hero-text h1,
+  .hero-intro h1,
+  .menu-effect-text h2,
+  .special-card-content h2,
+  .mobile-menu-page-links a {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .hero-intro .intro-mobile-lines span {
+    max-width: 100%;
+  }
+
+  .final-footer,
+  .menu-page,
+  .home-page,
+  .hero {
+    max-width: 100vw;
+  }
+
+  .mobile-menu-page {
+    max-width: 100vw !important;
+  }
+
+  .mobile-menu-page-bg {
+    background-size: cover !important;
+  }
+
+  .mobile-menu-page .mobile-menu-page-logo {
+    left: 20px !important;
+    top: 3px !important;
+    height: 105px !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain !important;
+  }
+
+  .mobile-menu-page .mobile-menu-page-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-menu-page-links {
+    top: 46vh !important;
+  }
+}
+
+/* Small phones */
+@media screen and (max-width: 390px) {
+  .hero-text h1 {
+    font-size: 50px !important;
+  }
+
+  .hero-intro {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  .hero-intro h1 {
+    font-size: 36px !important;
+  }
+
+  .hero-intro .intro-mobile-lines {
+    font-size: 17.5px !important;
+  }
+
+  .btn-pill {
+    font-size: 16px !important;
+    padding: 11px 16px !important;
+    min-width: 116px !important;
+  }
+
+  .menu-image-wrapper {
+    height: 650px !important;
+  }
+
+  .special-card {
+    height: 720px !important;
+  }
+
+  .special-card-content h2 {
+    font-size: 45px !important;
+  }
+
+  .mobile-menu-page .mobile-menu-page-logo {
+    left: 18px !important;
+    top: 3px !important;
+    height: 100px !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 40px !important;
+  }
+}
+
+/* Very small phones */
+@media screen and (max-width: 340px) {
+  .hero-text h1 {
+    font-size: 44px !important;
+  }
+
+  .hero-intro h1 {
+    font-size: 32px !important;
+  }
+
+  .hero-intro .intro-mobile-lines {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+  }
+
+  .hero-buttons {
+    gap: 10px !important;
+  }
+
+  .btn-pill {
+    font-size: 14.5px !important;
+    padding: 10px 13px !important;
+    min-width: 104px !important;
+  }
+
+  .menu-image-wrapper {
+    height: 600px !important;
+  }
+
+  .menu-effect-text h2 {
+    font-size: 46px !important;
+  }
+
+  .special-card {
+    height: 660px !important;
+  }
+
+  .special-card-content h2 {
+    font-size: 40px !important;
+  }
+
+  .special-card-content p {
+    font-size: 15px !important;
+  }
+
+  .special-card-content a {
+    font-size: 19px !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 36px !important;
+  }
+
+  .final-footer-column a,
+  .final-footer-column span {
+    font-size: 15px !important;
+  }
+}
+
+/* Landscape phones */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+  .hero-text h1 {
+    font-size: 44px !important;
+  }
+
+  .home-page::after {
+    bottom: 24px !important;
+  }
+
+  .mobile-menu-page .mobile-menu-page-reservations {
+    bottom: 24px !important;
+  }
+
+  .mobile-menu-page-links {
+    top: 52vh !important;
+  }
+
+  .mobile-menu-page-links a {
+    font-size: 34px !important;
+    line-height: 1.28 !important;
+  }
+
+  .mobile-menu-page .mobile-menu-page-logo {
+    height: 78px !important;
+  }
+
+  .mobile-menu-page-close {
+    top: 22px !important;
+  }
+}
+
+/* FINAL FIX RESERVATIONS BUTTON */
+.global-mobile-reservations {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .home-page::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  a.global-mobile-reservations {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 999999 !important;
+
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 11px 28px !important;
+    border-radius: 999px !important;
+
+    font-family: 'Josefin', sans-Serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  a.global-mobile-reservations {
+    bottom: 50px !important;
+    font-size: 18px !important;
+    padding: 11px 28px !important;
+  }
+}
+
+/* FIX X + HAMBURGER OVERLAP */
+@media screen and (max-width: 768px) {
+  body.menu-page-open .hamburger-open-btn {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .mobile-menu-page-close {
+    position: absolute !important;
+    top: 28px !important;
+    right: 27px !important;
+    width: 40px !important;
+    height: 40px !important;
+    z-index: 400000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #003c22 !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 38px !important;
+    font-weight: 300 !important;
+    line-height: 1 !important;
+  }
+}
+
+/* FIX RESERVATIONS UNDER MENU PAGE */
+@media screen and (max-width: 768px) {
+  a.global-mobile-reservations {
+    z-index: 15 !important;
+  }
+
+  .home-page {
+    z-index: 1 !important;
+  }
+
+  .menu-page {
+    position: relative !important;
+    z-index: 50 !important;
+  }
+
+  .mobile-menu-page {
+    z-index: 80000 !important;
+  }
+
+  body.menu-page-open a.global-mobile-reservations {
+    z-index: 300000 !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body.footer-reveal-active a.global-mobile-reservations {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+  }
+}
+
+/* CENTER ONLY DESKTOP NAV LINKS */
+@media screen and (min-width: 769px) {
+  body > nav .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    gap: 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  body > nav .nav-links li,
+  body > nav .nav-links a {
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+.video-mobile {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .video-pc {
+    display: none !important;
+  }
+
+  .video-mobile {
+    display: block !important;
+  }
+}
+
+
+/* =========================================================
+   REAL FINAL FIX: Commander buttons Playfair
+   Must stay at the very end of CSS.
+   ========================================================= */
+a.btn-reservations,
+a.btn-commander,
+a.global-mobile-reservations,
+a.mobile-menu-page-reservations,
+.home-page a.btn-reservations,
+nav a.btn-reservations,
+nav a.btn-commander,
+.mobile-menu-page a.mobile-menu-page-reservations,
+body a.global-mobile-reservations {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+
+
+/* =========================================================
+   FINAL FIX: main page action buttons Playfair
+   Voir le menu + Commander/Commander + hamburger Commander
+   ========================================================= */
+a.btn-pill,
+.hero-buttons a,
+a.btn-reservations,
+a.btn-commander,
+a.global-mobile-reservations,
+a.mobile-menu-page-reservations,
+.mobile-menu-page a.mobile-menu-page-reservations {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+
+
+/* =========================================================
+   FINAL PC NAVBAR FIX
+   PC only: centered links + Commander on the right
+   ========================================================= */
+
+/* Josefin alias exactly as requested */
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400&display=swap');
+
+@font-face {
+  font-family: 'josefin';
+  src: local('Josefin Sans'), local('JosefinSans-Regular');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@media screen and (min-width: 901px) {
+  nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 120px !important;
+    padding: 0 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    z-index: 99999 !important;
+  }
+
+  nav .logo {
+    position: absolute !important;
+    left: 36px !important;
+    top: 0 !important;
+    height: 120px !important;
+    display: flex !important;
+    align-items: center !important;
+    z-index: 3 !important;
+  }
+
+  nav .logo-img {
+    height: 120px !important;
+    width: auto !important;
+    display: block !important;
+  }
+
+  nav .nav-links {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 28px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    z-index: 2 !important;
+  }
+
+  nav .nav-links li {
+    display: inline-flex !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  nav .nav-links a {
+    display: inline-block !important;
+    font-family: 'josefin', sans-Serif !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: none !important;
+    color: #f8f4ee !important;
+    text-decoration: none !important;
+    opacity: 0.95 !important;
+    white-space: nowrap !important;
+  }
+
+  nav .btn-commander,
+  nav .btn-reservations {
+    position: absolute !important;
+    right: 36px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 132px !important;
+    height: 43px !important;
+    padding: 0 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    z-index: 3 !important;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  nav .nav-links,
+  nav .btn-commander,
+  nav .btn-reservations {
+    display: none !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- GLOBAL FIXED NAVBAR + TOP VIGNETTE -->
+<div class="vignette-top"></div>
+
+<nav>
+    <a href="javascript:void(0)" class="logo">
+  <img src="white-logo.png" alt="logoama" class="logo-img">
+</a>
+</a>
+
+    <ul class="nav-links">
+  <li><a href="amenu.html">Menu</a></li>
+  <li><a href="events.html">Événements</a></li>
+  <li><a href="about.html">À propos</a></li>
+  <li><a href="location.html">Localisation</a></li>
+  <li><a href="reviews.html">Avis</a></li>
+  <li><a href="gallery.html">Galerie</a></li>
+</ul>
+
+    <a href="tel:0537770777" class="btn-commander">Commander</a>
+</nav>
+
+    <a href="tel:0522474447" class="global-mobile-reservations">Commander</a>
+    <button class="hamburger-open-btn" type="button" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </nav>
+
+
+<!-- MOBILE HAMBURGER PAGE -->
+<div class="mobile-menu-page" id="mobileMenuPage">
+  <div class="mobile-menu-page-bg"></div>
+
+  <div class="mobile-menu-page-header">
+    <img src="green-lg.png" alt="Restaurant" class="mobile-menu-page-logo">
+    <button class="mobile-menu-page-close" type="button" aria-label="Fermer le menu">×</button>
+  </div>
+
+  <div class="mobile-menu-page-links">
+    <a href="amenu.html">Menu</a>
+    <a href="events.html">Événements</a>
+    <a href="about.html">À propos</a>
+    <a href=".html"></a>
+    <a href="location.html">Localisation</a>
+    <a href="reviews.html">Avis</a>
+    <a href="gallery.html">Galerie</a>
+  </div>
+
+  <a href="#" class="mobile-menu-page-reservations">Commander</a>
+</div>
+
+
+
+
+<div class="home-page">
+<section class="hero">
+
+<video class="video-pc" autoplay muted loop playsinline>
+  <source src="dokhol.mp4" type="video/mp4">
+</video>
+
+<video class="video-mobile" autoplay muted loop playsinline>
+  <source src="dokhol-mobile.mp4" type="video/mp4">
+</video>
+
+  <div class="overlay"></div>
+<div class="grain"></div>
+<div class="hero-text">
+    <h1>Bienvenue à Restaurant</h1>
+  </div>
+
+</section>
+</div>
+
+<main class="menu-page">
+<section class="hero-intro">
+  <h1>
+    <span>Plongez dans l'univers</span><span>vibrant de Restaurant</span>
+  </h1>
+
+  <p class="intro-mobile-lines">
+    <span>Plongez dans un voyage gastronomique</span>
+        <span>inspiré par la richesse</span>
+        <span>de la région Restaurant,</span>
+        <span>mêlée aux influences</span>
+        <span>asiatiques et méditerranéennes</span>
+        <span>des communautés du monde</span>
+  </p>
+
+  <div class="hero-buttons">
+  <a href="amenu.html" class="btn-pill">Voir le menu</a>
+  <a href="tel:0522474447" class="btn-pill">Commander</a>
+</div>
+</section>
+
+<div class="photo-strip">
+  <div class="photo-track">
+    <img class="gallery-img" src="./photo1.jpg" data-base="photo1" data-try="0" alt="">
+    <img class="gallery-img" src="./photo2.jpg" data-base="photo2" data-try="0" alt="">
+    <img class="gallery-img" src="./photo3.jpg" data-base="photo3" data-try="0" alt="">
+    <img class="gallery-img" src="./photo4.jpg" data-base="photo4" data-try="0" alt="">
+    <img class="gallery-img" src="./photo5.jpg" data-base="photo5" data-try="0" alt="">
+    <img class="gallery-img" src="./photo6.jpg" data-base="photo6" data-try="0" alt="">
+    <img class="gallery-img" src="./photo7.jpg" data-base="photo7" data-try="0" alt="">
+    <img class="gallery-img" src="./photo8.jpg" data-base="photo8" data-try="0" alt="">
+    <img class="gallery-img" src="./photo9.jpg" data-base="photo9" data-try="0" alt="">
+    <img class="gallery-img" src="./photo10.jpg" data-base="photo10" data-try="0" alt="">
+    <img class="gallery-img" src="./photo11.jpg" data-base="photo11" data-try="0" alt="">
+
+    <img class="gallery-img" src="./photo1.jpg" data-base="photo1" data-try="0" alt="">
+    <img class="gallery-img" src="./photo2.jpg" data-base="photo2" data-try="0" alt="">
+    <img class="gallery-img" src="./photo3.jpg" data-base="photo3" data-try="0" alt="">
+    <img class="gallery-img" src="./photo4.jpg" data-base="photo4" data-try="0" alt="">
+    <img class="gallery-img" src="./photo5.jpg" data-base="photo5" data-try="0" alt="">
+    <img class="gallery-img" src="./photo6.jpg" data-base="photo6" data-try="0" alt="">
+    <img class="gallery-img" src="./photo7.jpg" data-base="photo7" data-try="0" alt="">
+    <img class="gallery-img" src="./photo8.jpg" data-base="photo8" data-try="0" alt="">
+    <img class="gallery-img" src="./photo9.jpg" data-base="photo9" data-try="0" alt="">
+    <img class="gallery-img" src="./photo10.jpg" data-base="photo10" data-try="0" alt="">
+    <img class="gallery-img" src="./photo11.jpg" data-base="photo11" data-try="0" alt="">
+  </div>
+</div>
+
+<section class="menu-effect-section">
+  <div class="menu-image-wrapper">
+    <img src="menu-image.jpg" alt="Menus image" class="menu-effect-image">
+
+    <div class="menu-effect-text" id="menuEffectText">
+      <h2>Menu</h2>
+      <a href="amenu.html" style="
+  font-family: 'Josefin', sans-Serif;
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  color: white;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 2px;
+  pointer-events: auto;
+">
+  Découvrir
+</a>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<section class="special-cards-section">
+  <div class="special-card">
+    <img src="business-lunch.jpg" alt="Déjeuner d'affaires">
+
+    <div class="special-card-content">
+      <h2>Déjeuner d’affaires</h2>
+      <p>LUNDI AU VENDREDI | 12H-15H</p>
+      <a href="amenu.html">Voir le menu</a>
+    </div>
+  </div>
+
+  <div class="special-card">
+    <img src="weekend-asado.jpg" alt="Week-end grillades">
+
+    <div class="special-card-content">
+      <h2>Pizza du week-end</h2>
+      <p>SAMEDI &amp; DIMANCHE | 12H-16H</p>
+      <a href="amenu.html">Découvrir</a>
+    </div>
+  </div>
+</section>
+
+<section class="brand-logos-section">
+  <div class="brand-logos-track">
+    <!-- المجموعة الأولى -->
+    <img src="brand-logo1.png" alt="Brand logo 1">
+    <img src="brand-logo2.png" alt="Brand logo 2">
+    <img src="brand-logo3.png" alt="Brand logo 3">
+    <img src="brand-logo4.png" alt="Brand logo 4">
+    <img src="brand-logo5.png" alt="Brand logo 5">
+    <img src="brand-logo6.png" alt="Brand logo 6">
+    <img src="brand-logo7.png" alt="Brand logo 7">
+    <img src="brand-logo8.png" alt="Brand logo 8">
+    <img src="brand-logo9.png" alt="Brand logo 9">
+    <img src="brand-logo10.png" alt="Brand logo 10">
+
+    <!-- نفس اللوغوهات كنعاودوهم باش الحركة تبقى مستمرة -->
+    <img src="brand-logo1.png" alt="Brand logo 1">
+    <img src="brand-logo2.png" alt="Brand logo 2">
+    <img src="brand-logo3.png" alt="Brand logo 3">
+    <img src="brand-logo4.png" alt="Brand logo 4">
+    <img src="brand-logo5.png" alt="Brand logo 5">
+    <img src="brand-logo6.png" alt="Brand logo 6">
+    <img src="brand-logo7.png" alt="Brand logo 7">
+    <img src="brand-logo8.png" alt="Brand logo 8">
+    <img src="brand-logo9.png" alt="Brand logo 9">
+    <img src="brand-logo10.png" alt="Brand logo 10">
+  </div>
+</section>
+
+
+</main>
+
+<section class="final-footer">
+  <div class="final-footer-inner">
+    <div class="final-footer-main">
+      <h2 class="final-footer-title">
+        Le restaurant vous invite à
+savourer chaque instant
+      </h2>
+
+      <label class="newsletter-label" for="footer-email">Bulletin</label>
+      <form class="newsletter-form">
+        <input id="footer-email" type="email" placeholder="Email Adresse*" required>
+        <button type="submit" aria-label="Submit newsletter">→</button>
+      </form>
+    </div>
+
+    <div class="final-footer-column">
+      <h4>Adresses</h4>
+      <span>Maroc</span>
+    </div>
+
+    <div class="final-footer-column">
+      <h4>Découvrir</h4>
+      <a href="amenu.html">Menu</a>
+      <a href="events.html">Événements</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a href="location.html">Localisation</a>
+      <a href="reviews.html">Avis</a>
+      <a href="gallery.html">Galerie</a>
+    </div>
+
+    <div class="final-footer-column">
+      <h4>Nous trouver</h4>
+      <a href="https://share.google/dfTFnv0o03PpocvNz">Google Maps</a>
+      <a href="tel:0522474447">Téléphone</a>
+
+      <div class="final-footer-spacer"></div>
+
+      <h4>Suivez-nous</h4>
+      <a href="https://www.instagram.com/restaurantitaliantaste?igsh=OTY0dnVsdG9wNXlj">Instagram</a>
+      <a href="https://www.facebook.com/share/1ApFQDzoVr/">Facebook</a>
+      <a href="https://www.tiktok.com/@restaurantitaliantaste?_r=1&_t=ZS-973ODczL3MC">TikTok</a>
+    </div>
+  </div>
+
+  <div class="final-footer-bottom">
+    <div class="final-footer-credit">
+      ©2026 Restaurant <a href="index.html">international.com</a>
+    </div>
+
+    <div class="final-footer-legal">
+      <a>Politique de confidentialité</a>
+      <a>Témoins</a>
+      <span>Site par Miqri</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  /*
+    Fallback for gallery images.
+    Expected files in the same folder:
+    photo1.jpg, photo2.jpg, ..., photo11.jpg
+  */
+  const possibleExtensions = ["jpg", "JPG", "jpeg", "JPEG", "png", "PNG", "webp", "WEBP"];
+
+  document.querySelectorAll(".gallery-img").forEach((img) => {
+    img.addEventListener("error", function tryNextExtension() {
+      let currentTry = Number(this.dataset.try || 0) + 1;
+      const baseName = this.dataset.base;
+
+      if (currentTry < possibleExtensions.length) {
+        this.dataset.try = currentTry;
+        this.src = "./" + baseName + "." + possibleExtensions[currentTry];
+      } else {
+        this.style.display = "none";
+        console.warn("Image not found:", baseName);
+      }
+    });
+  });
+</script>
+
+
+<script>
+  (function () {
+    const footer = document.querySelector(".final-footer");
+    const menuPage = document.querySelector(".menu-page");
+
+    function updateFooterReveal() {
+      if (!footer || !menuPage) return;
+
+      const footerHeight = footer.offsetHeight;
+      document.documentElement.style.setProperty("--final-footer-height", footerHeight + "px");
+
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+      /*
+        Show the footer a little earlier, before reaching the very end.
+        This avoids empty gaps while keeping the footer hidden behind the menu page.
+      */
+      if (scrollTop >= maxScroll - (footerHeight * 1.45)) {
+        document.body.classList.add("footer-reveal-active");
+      } else {
+        document.body.classList.remove("footer-reveal-active");
+      }
+    }
+
+    window.addEventListener("scroll", updateFooterReveal);
+    window.addEventListener("resize", updateFooterReveal);
+    window.addEventListener("load", updateFooterReveal);
+
+    updateFooterReveal();
+  })();
+</script>
+
+
+
+<script>
+  (function () {
+    const openButton = document.querySelector(".hamburger-open-btn");
+    const menuPage = document.querySelector("#mobileMenuPage");
+    const closeButton = document.querySelector(".mobile-menu-page-close");
+
+    if (openButton && menuPage && closeButton) {
+      openButton.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        menuPage.classList.add("open");
+        document.body.classList.add("menu-page-open");
+      });
+
+      closeButton.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        menuPage.classList.remove("open");
+        document.body.classList.remove("menu-page-open");
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>

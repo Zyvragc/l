@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>À propos | Restaurant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&amp;display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{font-family:'Playfair Display',serif;color:#f8f4ee;background:#003c22 url("green-background.jpg") center top/cover repeat-y}
+a{color:inherit;text-decoration:none}.vignette-top{position:fixed;top:0;left:0;width:100%;height:25%;background:linear-gradient(to bottom,rgba(5,3,1,.85) 0%,rgba(5,3,1,.36) 55%,transparent 100%);z-index:98;pointer-events:none}.grain{position:fixed;inset:0;z-index:1;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");background-size:200px 200px}
+nav{position:fixed;top:0;left:0;width:100%;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:120px}.logo{display:flex;align-items:center;flex-shrink:0}.logo-img{height:120px;width:auto;display:block}.nav-links{display:flex;align-items:center;gap:26px;list-style:none}.nav-links a{font-size:15px;letter-spacing:.045em;text-transform:capitalize;color:#f8f4ee;opacity:.92;transition:opacity .3s ease}.nav-links a:hover{opacity:1}.btn-commander{font-size:14px;letter-spacing:.04em;color:#0a0804;background:#f0e8d8;border:1px solid #f0e8d8;padding:10px 18px;border-radius:50px;white-space:nowrap;flex-shrink:0}
+.page-shell{position:relative;z-index:2;min-height:100vh;padding:170px 7vw 90px}.eyebrow{font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:#e8dcc8;margin-bottom:18px;opacity:.88}.page-title{font-size:clamp(58px,7vw,108px);font-weight:400;line-height:.98;color:#f8f4ee;margin-bottom:26px}.intro{font-size:clamp(18px,1.6vw,25px);line-height:1.55;color:#eadfce;max-width:900px;margin-bottom:54px}.section-title{font-size:clamp(38px,4.2vw,70px);font-weight:400;line-height:1.05;margin-bottom:22px}.soft-line{width:100%;height:1px;background:rgba(248,244,238,.28);margin:34px 0}.cream-card{background:rgba(240,232,216,.08);border:1px solid rgba(240,232,216,.22);backdrop-filter:blur(5px);padding:34px;border-radius:0;color:#f8f4ee}.cream-card h3{font-size:clamp(26px,2.2vw,38px);font-weight:400;margin-bottom:14px}.cream-card p,.cream-card li{font-size:18px;line-height:1.62;color:#eadfce}.two-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.three-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.image-card{position:relative;min-height:520px;overflow:hidden;background:rgba(0,0,0,.25)}.image-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.95) contrast(1.04) brightness(.88)}.image-caption{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(to top,rgba(0,0,0,.72),transparent)}.image-caption h3{font-size:34px;font-weight:400}.simple-footer{position:relative;z-index:2;padding:0 7vw 50px;color:#d8cbb5;font-size:14px;opacity:.85}.map-frame{margin-top:30px;min-height:420px;border:1px solid rgba(240,232,216,.22);background:rgba(240,232,216,.08);display:block;overflow:hidden}.map-frame iframe{width:100%;height:420px;border:0;display:block;filter:saturate(.85) contrast(.95) brightness(.92)}
+.mobile-only,.mobile-menu-page,.hamburger-open-btn{display:none}.mobile-menu-page-reservations{display:none}
+@media screen and (max-width:900px){.two-grid,.three-grid{grid-template-columns:1fr}.desktop-only,.nav-links,nav .btn-commander{display:none!important}.mobile-only{display:block}.vignette-top{height:170px;background:linear-gradient(to bottom,rgba(5,3,1,.72) 0%,rgba(5,3,1,.35) 55%,transparent 100%)}nav{height:112px;padding:0 20px;align-items:flex-start}.logo-img{height:105px;margin-top:3px}.hamburger-open-btn{display:flex!important;flex-direction:column;justify-content:center;gap:7px;position:fixed;top:26px;right:22px;width:42px;height:42px;background:transparent;border:0;z-index:90000;cursor:pointer}.hamburger-open-btn span{display:block;width:26px;height:2px;background:#f8f4ee;border-radius:2px}.page-shell{padding:138px 24px 78px}.page-title{font-size:58px;margin-bottom:22px}.intro{font-size:18px;margin-bottom:40px}.cream-card{padding:26px}.cream-card p,.cream-card li{font-size:17px}.mobile-menu-page{display:block;position:fixed;inset:0;width:100vw;height:100vh;z-index:80000;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility .5s ease;overflow:hidden}.mobile-menu-page.open{opacity:1;visibility:visible;pointer-events:auto}.mobile-menu-page-bg{position:absolute;inset:0;background-color:#e6ddc5;background-image:url("background-finally.jpg");background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0}.mobile-menu-page-header{position:absolute;top:0;left:0;width:100%;height:112px;z-index:2}.mobile-menu-page-logo{position:absolute;left:20px;top:3px;height:105px;width:auto;display:block}.mobile-menu-page-close{position:absolute;top:28px;right:27px;width:40px;height:40px;border:0;background:transparent;color:#003c22;font-family:Arial,sans-serif;font-size:38px;font-weight:300;line-height:1;z-index:3;cursor:pointer}.mobile-menu-page-links{position:fixed;top:46vh;left:50%;transform:translate(-50%,-50%);width:100%;padding:0 22px;text-align:center;z-index:2}.mobile-menu-page-links a{display:block;font-family:'Playfair Display',serif;font-size:44px;font-weight:400;line-height:1.42;color:#003c22;text-decoration:none;white-space:nowrap}.mobile-menu-page-reservations{position:fixed;left:50%;bottom:50px;transform:translateX(-50%);z-index:90001;display:inline-flex;align-items:center;justify-content:center;padding:11px 28px;border-radius:999px;font-family:'Playfair Display',serif;font-size:18px;font-weight:400;line-height:1.2;letter-spacing:0;color:#0a3d24;background:#f5efe4;border:1px solid #f5efe4;text-decoration:none;white-space:nowrap}.simple-footer{padding:0 24px 44px}.image-caption h3{font-size:30px}}
+@media screen and (max-width:430px){.page-shell{padding:130px 20px 74px}.page-title{font-size:52px}.mobile-menu-page-links a{font-size:40px;line-height:1.46}.cream-card{padding:23px}.image-card{min-height:360px}}
+@media screen and (max-width:900px) and (orientation:landscape){.logo-img,.mobile-menu-page-logo{height:78px}.mobile-menu-page-links{top:52vh}.mobile-menu-page-links a{font-size:34px;line-height:1.28}.mobile-menu-page-reservations{bottom:24px}.mobile-menu-page-close{top:22px}}
+
+/* =========================================================
+   ACTIVE PAGE UNDERLINE IN HAMBURGER MENU
+   line is exactly under the current word
+   ========================================================= */
+.mobile-menu-page-links a.active-page-link {
+  display: inline-block !important;
+  width: fit-content !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-bottom: 4px !important;
+  border-bottom: 1px solid currentColor !important;
+  line-height: 1.05 !important;
+}
+
+.mobile-menu-page-links a.active-page-link::after {
+  content: none !important;
+  display: none !important;
+}
+
+
+
+/* =========================================================
+   FINAL FIX: hamburger close + hide open lines
+   ========================================================= */
+body.menu-page-open .hamburger-open-btn,
+.mobile-menu-page.open ~ .hamburger-open-btn {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+.mobile-menu-page.open {
+  z-index: 900000 !important;
+}
+
+.mobile-menu-page-close {
+  position: fixed !important;
+  top: 28px !important;
+  right: 27px !important;
+  width: 48px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 999999 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #003c22 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 42px !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+}
+
+/* =========================================================
+   FINAL FIX: Commander button on all pages + Playfair font
+   ========================================================= */
+.btn-commander,
+.btn-reservations,
+.mobile-menu-page-reservations,
+.global-mobile-commander {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 132px !important;
+  height: 43px !important;
+  padding: 0 28px !important;
+  border-radius: 999px !important;
+  font-family: 'Playfair Display', serif !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #0a3d24 !important;
+  background: #f5efe4 !important;
+  border: 1px solid #f5efe4 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+
+@media screen and (min-width: 901px) {
+  nav .btn-commander,
+  nav .btn-reservations {
+    display: inline-flex !important;
+    position: relative !important;
+    z-index: 1000002 !important;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  nav .btn-commander,
+  nav .btn-reservations {
+    display: none !important;
+  }
+
+  .mobile-menu-page-reservations,
+  .global-mobile-commander {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 1000002 !important;
+    display: inline-flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  body.menu-page-open .mobile-menu-page-reservations,
+  body.menu-page-open .global-mobile-commander {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 1000002 !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL MOBILE COMMANDER ALWAYS ON TOP
+   Phone only - fixed above everything - no animation
+   ========================================================= */
+.global-mobile-commander {
+  display: none;
+}
+
+@media screen and (max-width: 900px) {
+  nav .btn-commander,
+  nav .btn-reservations,
+  .mobile-menu-page-reservations {
+    display: none !important;
+  }
+
+  a.global-mobile-commander {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 50px !important;
+    transform: translateX(-50%) !important;
+    z-index: 2147483647 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 132px !important;
+    height: 43px !important;
+    padding: 0 28px !important;
+    border-radius: 999px !important;
+    font-family: 'Playfair Display', serif !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #0a3d24 !important;
+    background: #f5efe4 !important;
+    border: 1px solid #f5efe4 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  body.menu-page-open a.global-mobile-commander {
+    display: inline-flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 2147483647 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL PC FIX: hide mobile Commander on desktop only
+   ========================================================= */
+@media screen and (min-width: 901px) {
+  a.global-mobile-commander {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="vignette-top"></div><div class="grain"></div>
+<nav>
+<a class="logo" href="index.html"><img alt="Restaurant" class="logo-img" src="white-logo.png"/></a>
+<ul class="nav-links">
+<li><a href="amenu.html">Menu</a></li><li><a href="events.html">Événements</a></li><li><a href="about.html">À propos</a></li><li><a href="contact.html">Contact</a></li><li><a href="location.html">Localisation</a></li><li><a href="reviews.html">Avis</a></li><li><a href="gallery.html">Galerie</a></li>
+</ul>
+<a class="btn-commander" href="tel:0537770777">Commander</a>
+<button aria-label="Ouvrir le menu" class="hamburger-open-btn" type="button"><span></span><span></span></button>
+<div class="mobile-menu-page" id="mobileMenuPage">
+<div class="mobile-menu-page-bg"></div>
+<div class="mobile-menu-page-header">
+<a href="index.html"><img alt="Restaurant" class="mobile-menu-page-logo" src="green-lg.png"/></a>
+<button aria-label="Fermer le menu" class="mobile-menu-page-close" type="button">×</button>
+</div>
+<div class="mobile-menu-page-links">
+<a href="amenu.html">Menu</a>
+<a href="events.html">Événements</a>
+<a class="active-page-link" href="about.html">À propos</a>
+<a href="contact.html">Contact</a>
+<a href="location.html">Localisation</a>
+<a href="reviews.html">Avis</a>
+<a href="gallery.html">Galerie</a>
+</div>
+<a class="mobile-menu-page-reservations" href="tel:0537770777">Commander</a>
+</div>
+</nav>
+<a href="tel:0537770777" class="global-mobile-commander">Commander</a>
+
+<main class="page-shell">
+<div class="eyebrow">Notre histoire</div>
+<h1 class="page-title">À propos</h1>
+<p class="intro">Une expérience de restaurant raffinée, pensée autour d'un accueil chaleureux, de détails élégants et de saveurs généreuses.</p>
+<section class="two-grid">
+<div class="cream-card"><h3>Un lieu pensé pour des moments mémorables</h3><p>Du premier accueil jusqu'au dernier détail, l'expérience est conçue pour être calme, élégante et personnalisée.</p><div class="soft-line"></div><p>Notre cuisine réunit des ingrédients de qualité, une préparation soignée et une atmosphère sophistiquée.</p></div>
+<div class="image-card"><img alt="Chef preparing food" src="man-steak.jpg"/><div class="image-caption"><h3>Préparé avec soin</h3></div></div>
+</section>
+</main>
+<footer class="simple-footer">© Restaurant — Expérience gastronomique premium</footer>
+<script>
+(function(){
+  const openBtn=document.querySelector('.hamburger-open-btn');
+  const menu=document.getElementById('mobileMenuPage');
+  const closeBtn=document.querySelector('.mobile-menu-page-close');
+  if(!openBtn||!menu||!closeBtn) return;
+  openBtn.addEventListener('click',()=>{menu.classList.add('open');document.body.classList.add('menu-page-open');});
+  closeBtn.addEventListener('click',()=>{menu.classList.remove('open');document.body.classList.remove('menu-page-open');});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.body.classList.remove('menu-page-open');}));
+})();
+</script>
+<script>
+/* FINAL FIX: reliable hamburger close/open */
+(function () {
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function () {
+    const menu = document.querySelector('.mobile-menu-page');
+    const openBtn = document.querySelector('.hamburger-open-btn');
+    const closeBtn = document.querySelector('.mobile-menu-page-close');
+
+    if (!menu) return;
+
+    function openMenu(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      menu.classList.add('open');
+      document.body.classList.add('menu-page-open');
+      if (openBtn) {
+        openBtn.style.opacity = '0';
+        openBtn.style.visibility = 'hidden';
+        openBtn.style.pointerEvents = 'none';
+      }
+    }
+
+    function closeMenu(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      menu.classList.remove('open');
+      document.body.classList.remove('menu-page-open');
+      if (openBtn) {
+        openBtn.style.opacity = '';
+        openBtn.style.visibility = '';
+        openBtn.style.pointerEvents = '';
+      }
+    }
+
+    if (openBtn) {
+      openBtn.onclick = openMenu;
+      openBtn.addEventListener('click', openMenu, true);
+      openBtn.addEventListener('touchstart', openMenu, { passive: false, capture: true });
+    }
+
+    if (closeBtn) {
+      closeBtn.onclick = closeMenu;
+      closeBtn.addEventListener('click', closeMenu, true);
+      closeBtn.addEventListener('touchstart', closeMenu, { passive: false, capture: true });
+    }
+
+    menu.addEventListener('click', function (e) {
+      if (e.target === menu || e.target.classList.contains('mobile-menu-page-bg')) {
+        closeMenu(e);
+      }
+    }, true);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu(e);
+    });
+  });
+})();
+</script>
+</body>
+</html>
